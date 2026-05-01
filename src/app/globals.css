@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #020204;
+  --color-foreground: #ffffff;
+  
+  /* Cyberpunk Neon Palette */
+  --color-cyber-purple: #7b2ff7;
+  --color-cyber-blue: #00f3ff;
+  --color-cyber-magenta: #ff00ff;
+  --color-cyber-green: #00ff9f;
+  --color-cyber-yellow: #f3ff00;
+  
+  --color-surface-glass: rgba(10, 10, 20, 0.6);
+  --color-border-neon: rgba(0, 243, 255, 0.2);
+}
+
+:root {
+  --background: var(--color-background);
+  --foreground: var(--color-foreground);
+  --radius: 12px;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-exo2), system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-orbitron {
+  font-family: var(--font-orbitron), sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+
+/* Glassmorphism */
+.glass {
+  background: var(--color-surface-glass);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+}
+
+.glass-neon-blue {
+  background: rgba(0, 243, 255, 0.03);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 243, 255, 0.2);
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.1);
+}
+
+.glass-neon-purple {
+  background: rgba(123, 47, 247, 0.03);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(123, 47, 247, 0.2);
+  box-shadow: 0 0 15px rgba(123, 47, 247, 0.1);
+}
+
+/* Neon Text Shadows */
+.text-glow-blue {
+  text-shadow: 0 0 10px rgba(0, 243, 255, 0.8), 0 0 20px rgba(0, 243, 255, 0.4);
+}
+
+.text-glow-purple {
+  text-shadow: 0 0 10px rgba(123, 47, 247, 0.8), 0 0 20px rgba(123, 47, 247, 0.4);
+}
+
+/* Cyber Grid Background */
+.cyber-grid {
+  background-image: 
+    linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center center;
+}
+
+.cyber-grid-animate {
+  animation: grid-move 20s linear infinite;
+}
+
+@keyframes grid-move {
+  from { background-position: 0 0; }
+  to { background-position: 40px 40px; }
+}
+
+/* Scanline Effect */
+.scanlines {
+  position: relative;
+  overflow: hidden;
+}
+
+.scanlines::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.1) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.02),
+    rgba(0, 255, 0, 0.01),
+    rgba(0, 0, 255, 0.02)
+  );
+  background-size: 100% 4px, 3px 100%;
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* Holographic Overlays */
+.hologram {
+  position: relative;
+  overflow: hidden;
+}
+
+.hologram::before {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  width: 300%;
+  height: 300%;
+  background: linear-gradient(
+    45deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.05) 45%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0.05) 55%,
+    transparent 100%
+  );
+  animation: hologram-swipe 4s infinite linear;
+  pointer-events: none;
+}
+
+@keyframes hologram-swipe {
+  0% { transform: translate(-30%, -30%); }
+  100% { transform: translate(30%, 30%); }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020204;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1a1a2e;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-cyber-blue);
+}
+
+/* Animations */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 10px rgba(0, 243, 255, 0.2); }
+  50% { box-shadow: 0 0 25px rgba(0, 243, 255, 0.5); }
+}
+
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 0 5px rgba(0, 255, 159, 0.2); opacity: 0.8; }
+  50% { box-shadow: 0 0 15px rgba(0, 255, 159, 0.6); opacity: 1; }
+}
+
+@keyframes pulse-purple {
+  0%, 100% { box-shadow: 0 0 5px rgba(123, 47, 247, 0.2); opacity: 0.8; }
+  50% { box-shadow: 0 0 15px rgba(123, 47, 247, 0.6); opacity: 1; }
+}
+
+@keyframes pulse-magenta {
+  0%, 100% { box-shadow: 0 0 5px rgba(255, 0, 255, 0.2); opacity: 0.8; }
+  50% { box-shadow: 0 0 15px rgba(255, 0, 255, 0.6); opacity: 1; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.pulse-blue {
+  animation: pulse-glow 3s infinite ease-in-out;
+}
+
+.pulse-green {
+  animation: pulse-green 2s infinite ease-in-out;
+}
+
+.pulse-purple {
+  animation: pulse-purple 2s infinite ease-in-out;
+}
+
+.pulse-magenta {
+  animation: pulse-magenta 2s infinite ease-in-out;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 12s linear infinite;
+}
+
+.floating {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
